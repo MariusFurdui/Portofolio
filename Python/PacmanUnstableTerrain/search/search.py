@@ -76,22 +76,73 @@ def tinyMazeSearch(problem: SearchProblem) -> List[Directions]:
     return  [s, s, w, s, w, w, s, w]
 
 def depthFirstSearch(problem: SearchProblem) -> List[Directions]:
-    """
-    Search the deepest nodes in the search tree first.
-    (Course exercise - solution intentionally not published, see README.)
-    """
-    "*** YOUR CODE HERE ***"
-    util.raiseNotDefined()
+    frontier = util.Stack()
+
+    frontier.push((problem.getStartState(), []))
+    visited = set()
+
+    while not frontier.isEmpty():
+        current_state, actions = frontier.pop()
+
+        if problem.isGoalState(current_state):
+            return actions
+
+        if current_state not in visited:
+            visited.add(current_state)
+
+            for next_state, action, stepCost in problem.getSuccessors(current_state):
+                new_actions = actions + [action]
+                frontier.push((next_state, new_actions))
+
+    return []
 
 def breadthFirstSearch(problem: SearchProblem) -> List[Directions]:
     """Search the shallowest nodes in the search tree first."""
-    "*** YOUR CODE HERE ***"
-    util.raiseNotDefined()
+    frontier = util.Queue()
+
+    frontier.push((problem.getStartState(), []))
+    visited = set()
+
+    while not frontier.isEmpty():
+        current_state, actions = frontier.pop()
+
+        if problem.isGoalState(current_state):
+            return actions
+
+        if current_state not in visited:
+            visited.add(current_state)
+
+            for next_state, action, stepCost in problem.getSuccessors(current_state):
+                new_actions = actions + [action]
+                frontier.push((next_state, new_actions))
+
+    return []
 
 def uniformCostSearch(problem: SearchProblem) -> List[Directions]:
     """Search the node of least total cost first."""
-    "*** YOUR CODE HERE ***"
-    util.raiseNotDefined()
+    frontier = util.PriorityQueue()
+
+    start_state = problem.getStartState()
+    frontier.push((start_state, []), 0)
+    visited = set()
+
+    while not frontier.isEmpty():
+        current_state, actions = frontier.pop()
+
+        if problem.isGoalState(current_state):
+            return actions
+
+        if current_state in visited:
+            continue
+        visited.add(current_state)
+
+        for next_state, action, stepCost in problem.getSuccessors(current_state):
+            if next_state not in visited:
+                new_actions = actions + [action]
+                new_cost = problem.getCostOfActions(new_actions)
+                frontier.push((next_state, new_actions), new_cost)
+
+    return []
 
 def nullHeuristic(state, problem=None) -> float:
     """
@@ -102,8 +153,32 @@ def nullHeuristic(state, problem=None) -> float:
 
 def aStarSearch(problem: SearchProblem, heuristic=nullHeuristic) -> List[Directions]:
     """Search the node that has the lowest combined cost and heuristic first."""
-    "*** YOUR CODE HERE ***"
-    util.raiseNotDefined()
+    frontier = util.PriorityQueue()
+
+    start_state = problem.getStartState()
+    frontier.push((start_state, [], 0), heuristic(start_state, problem))
+    best_g = {start_state: 0}   # cel mai mic cost g gasit pana acum pentru fiecare stare
+
+    while not frontier.isEmpty():
+        current_state, actions, g = frontier.pop()
+
+        # intrare depasita: starea a fost deja atinsa pe un drum mai ieftin
+        if g > best_g[current_state]:
+            continue
+
+        if problem.isGoalState(current_state):
+            return actions
+
+        for next_state, action, stepCost in problem.getSuccessors(current_state):
+            new_g = g + stepCost
+            # (re)deschidem starea doar daca am gasit un drum mai ieftin pana la ea;
+            # astfel A* ramane optim si cu euristici admisibile dar neconsistente
+            if new_g < best_g.get(next_state, float('inf')):
+                best_g[next_state] = new_g
+                priority = new_g + heuristic(next_state, problem)
+                frontier.push((next_state, actions + [action], new_g), priority)
+
+    return []
 
 # Abbreviations
 bfs = breadthFirstSearch

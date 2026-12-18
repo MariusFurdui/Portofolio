@@ -11,7 +11,7 @@ The work had two parts:
 1. **Search algorithms** — depth-first, breadth-first, uniform-cost and A* graph search for the Pacman search problems (all autograder tests passed).
 2. **Own extension — the *Unstable Terrain* game mode** — a new rule set in which floor tiles collapse into walls behind the agents, which required turning the walls into part of the per-successor game state.
 
-> ℹ️ **Why the search code is not here:** the Berkeley license asks students not to publish solutions to the course exercises, so `search.py` is published with the original empty stubs. Everything for the *Unstable Terrain* extension is included and runs on its own.
+> Full technical documentation (in Romanian): [`docs/Documentatie-Pacman.pdf`](docs/Documentatie-Pacman.pdf). The search algorithms are in [`search/search.py`](search/search.py).
 
 <p align="center">
   <img src="media/unstable_before.png" alt="unstableMaze early in the game: three unstable tiles in the right column have already collapsed into walls" width="400">
@@ -95,7 +95,14 @@ python pacman.py -l unstableMaze -p GreedyAgent -g RandomGhost     # watch a sim
 python pacman.py -l unstableMaze -p GreedyAgent -q -n 100          # 100 games, no graphics
 ```
 
-The classic search commands (`-p SearchAgent -a fn=bfs`, `python autograder.py -q q1`, …) need the search functions in `search.py` to be implemented.
+Search algorithms and autograder:
+
+```bash
+cd search
+python pacman.py -l mediumMaze -p SearchAgent -a fn=dfs     # also bfs, ucs
+python pacman.py -l mediumMaze -p SearchAgent -a fn=astar,heuristic=manhattanHeuristic
+python autograder.py -q q4
+```
 
 ## Limitations
 

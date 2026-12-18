@@ -11,7 +11,7 @@ Proiectul are două părți:
 1. **Algoritmi de căutare** — căutare în graf în adâncime, în lățime, cu cost uniform și A* pentru problemele de căutare Pacman (toate testele autograderului trecute).
 2. **Extindere proprie — modul de joc *Teren Instabil*** — un set nou de reguli în care tile-urile de podea colapsează în ziduri în urma agenților, ceea ce a cerut ca zidurile să devină parte a stării jocului, separată pentru fiecare succesor.
 
-> ℹ️ **De ce codul de căutare nu e aici:** licența Berkeley le cere studenților să nu publice soluțiile exercițiilor, așa că `search.py` este publicat cu funcțiile goale originale. Tot ce ține de extensia *Teren Instabil* este inclus și rulează independent.
+> Documentația tehnică completă: [`docs/Documentatie-Pacman.pdf`](docs/Documentatie-Pacman.pdf). Algoritmii de căutare sunt în [`search/search.py`](search/search.py).
 
 <p align="center">
   <img src="media/unstable_before.png" alt="unstableMaze la începutul partidei: trei tile-uri instabile din coloana din dreapta au colapsat deja" width="400">
@@ -95,7 +95,14 @@ python pacman.py -l unstableMaze -p GreedyAgent -g RandomGhost     # urmărești
 python pacman.py -l unstableMaze -p GreedyAgent -q -n 100          # 100 de partide, fără grafică
 ```
 
-Comenzile clasice de căutare (`-p SearchAgent -a fn=bfs`, `python autograder.py -q q1`, …) au nevoie de funcțiile de căutare implementate în `search.py`.
+Algoritmii de căutare și autograderul:
+
+```bash
+cd search
+python pacman.py -l mediumMaze -p SearchAgent -a fn=dfs     # și bfs, ucs
+python pacman.py -l mediumMaze -p SearchAgent -a fn=astar,heuristic=manhattanHeuristic
+python autograder.py -q q4
+```
 
 ## Limitări
 
