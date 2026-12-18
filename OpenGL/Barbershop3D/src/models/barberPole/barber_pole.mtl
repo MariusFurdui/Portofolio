@@ -1,0 +1,14 @@
+# Animated Barber Pole Material
+newmtl PoleStripes
+Ka 0.8 0.8 0.8
+Kd 1.0 1.0 1.0
+Ks 0.8 0.8 0.8
+Ns 64.0
+map_Kd barber_stripes.jpg
+
+newmtl PoleMetal
+Ka 0.8 0.7 0.3
+Kd 0.9 0.8 0.3
+Ks 0.95 0.95 0.95
+Ns 128.0
+map_Kd ../table/brass_handles.jpg

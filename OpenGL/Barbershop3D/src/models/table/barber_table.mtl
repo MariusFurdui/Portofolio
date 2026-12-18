@@ -1,0 +1,14 @@
+# Barber Table Materials
+newmtl TableWood
+Ka 0.5 0.5 0.5
+Kd 0.9 0.9 0.9
+Ks 0.4 0.4 0.4
+Ns 32.0
+map_Kd wood_mahogany.jpg
+
+newmtl TableBrass
+Ka 0.8 0.7 0.3
+Kd 0.9 0.8 0.3
+Ks 0.9 0.9 0.9
+Ns 128.0
+map_Kd brass_handles.jpg

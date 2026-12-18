@@ -1,0 +1,7 @@
+# Barber Mirror Glass
+newmtl MirrorGlass
+Ka 0.9 0.95 1.0
+Kd 1.0 1.0 1.0
+Ks 1.0 1.0 1.0
+Ns 256.0
+map_Kd mirror_glass.jpg
